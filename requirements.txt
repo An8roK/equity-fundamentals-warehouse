@@ -1,0 +1,12 @@
+streamlit
+plotly
+pandas
+numpy
+scipy
+yfinance
+requests
+pyyaml
+google-cloud-bigquery
+pandas-gbq>=0.26.1
+db-dtypes
+pyarrow

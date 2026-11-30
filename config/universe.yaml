@@ -1,0 +1,251 @@
+# Curated Cross-Border Equity Universe (192 liquid equities: 96 US + 96 India .NS)
+# Covers all 11 Canonical Cross-Border Sectors, all 11 US GICS Sectors, and all
+# 12 NSE Macro-Economic Sectors / 22 NSE Sectors, stratified across MEGA_LARGE, MID, and SMALL tiers.
+# The 12 verified probe tickers are flagged with `smoke: true`.
+
+version: "1.0"
+
+equities:
+  # =========================================================================
+  # UNITED STATES (96 Equities)
+  # =========================================================================
+
+  # --- US: Information Technology (10) ---
+  - { ticker: "MSFT", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "AAPL", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "NVDA", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "ORCL", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "PTC", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "FFIV", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "NTAP", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "ACLS", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "SANM", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "PLUS", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Financials (10) ---
+  - { ticker: "JPM", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "BAC", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "GS", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "CB", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "ZION", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "EWBC", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "AFG", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "BKU", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+  - { ticker: "CBU", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+  - { ticker: "HMN", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Financials", native_sector: "Financials", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+
+  # --- US: Health Care (9) ---
+  - { ticker: "UNH", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "LLY", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "JNJ", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "WAT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "CHE", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "EXEL", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "HALO", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "LMAT", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "NHC", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Health Care", native_sector: "Health Care", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Consumer Discretionary (9) ---
+  - { ticker: "AMZN", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "HD", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "MCD", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "WSM", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID", smoke: true }
+  - { ticker: "DKS", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "TXRH", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "BOOT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "SHOO", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "PATK", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Discretionary", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Consumer Staples (8) ---
+  - { ticker: "PG", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "KO", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "COST", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "CASY", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "INGR", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "LW", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "CALM", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "JJSF", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Consumer Staples", native_sector: "Consumer Staples", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Industrials (10) ---
+  - { ticker: "CAT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "HON", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "UNP", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "GE", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TTC", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "WSO", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SNA", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "POWL", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL", smoke: true }
+  - { ticker: "FSS", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "NPO", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Industrials", native_sector: "Industrials", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Energy (8) ---
+  - { ticker: "XOM", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE", cik_aliases: ["0000034088", "0002115436"], smoke: true }
+  - { ticker: "CVX", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "COP", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "OVV", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "CHRD", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "MTDR", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SM", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "TDW", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Energy", native_sector: "Energy", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Materials (8) ---
+  - { ticker: "LIN", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "SHW", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "FCX", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "RPM", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "RS", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "EXP", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "MTRN", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "SXT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Materials", native_sector: "Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Communication Services (8) ---
+  - { ticker: "GOOGL", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "META", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TMUS", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "NYT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "FOXA", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "NXST", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "YELP", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "ZD", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Communication Services", native_sector: "Communication Services", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Utilities (8) ---
+  - { ticker: "NEE", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "SO", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "DUK", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "OGE", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "PNW", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "IDA", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "NWN", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "MGEE", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- US: Real Estate (8) ---
+  - { ticker: "PLD", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "AMT", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "EQIX", market: "US", exchange: "NASDAQ", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "EGP", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "FR", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "REXR", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "LTC", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "SMALL" }
+  - { ticker: "IIPR", market: "US", exchange: "NYSE", currency: "USD", native_macro_sector: "Real Estate", native_sector: "Real Estate", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "SMALL" }
+
+  # =========================================================================
+  # INDIA NSE (.NS) (96 Equities — All 11 Canonical Sectors & All 22 NSE Sectors)
+  # =========================================================================
+
+  # --- IN: Information Technology (9) ---
+  - { ticker: "TCS.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "INFY.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "HCLTECH.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "PERSISTENT.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "COFORGE.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "MPHASIS.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SONATSOFTW.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "BSOFT.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "ZENSARTECH.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Information Technology", native_sector: "Information Technology", canonical_sector: "Information Technology", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Financials (9) ---
+  - { ticker: "HDFCBANK.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "ICICIBANK.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "SBIN.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "FEDERALBNK.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "AUBANK.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "M&MFIN.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "MID" }
+  - { ticker: "KARURVYSYA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+  - { ticker: "CUB.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+  - { ticker: "CREDITACC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Financial Services", native_sector: "Financial Services", canonical_sector: "Financials", analysis_template: "FINANCIAL_INSTITUTIONS", seed_cap_tier: "SMALL" }
+
+  # --- IN: Health Care (9) ---
+  - { ticker: "SUNPHARMA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "CIPLA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "DRREDDY.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "ALKEM.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "BIOCON.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SYNGENE.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "GRANULES.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "NATCOPHARM.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "METROPOLIS.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Healthcare", native_sector: "Healthcare", canonical_sector: "Health Care", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Consumer Discretionary (10 — Auto, Consumer Durables, Consumer Services, Textiles) ---
+  - { ticker: "MARUTI.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Automobile and Auto Components", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TITAN.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Durables", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TRENT.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Services", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "BHARATFORG.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Automobile and Auto Components", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "VOLTAS.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Durables", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "INDHOTEL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Services", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "PAGEIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Textiles", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "CEATLTD.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Automobile and Auto Components", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL", smoke: true }
+  - { ticker: "CERA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Consumer Durables", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "KPRMILL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Textiles", canonical_sector: "Consumer Discretionary", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Consumer Staples (8 — FMCG) ---
+  - { ticker: "HINDUNILVR.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "ITC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "NESTLEIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "MARICO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "COLPAL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "EMAMILTD.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "JYOTHYLAB.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "CCL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Fast Moving Consumer Goods", native_sector: "Fast Moving Consumer Goods", canonical_sector: "Consumer Staples", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Industrials (12 — Capital Goods, Construction, Services, Diversified) ---
+  - { ticker: "LT.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Construction", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "SIEMENS.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Capital Goods", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "HAL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Capital Goods", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "INDIGO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Services", native_sector: "Services", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "CUMMINSIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Capital Goods", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID", smoke: true }
+  - { ticker: "CONCOR.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Services", native_sector: "Services", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "3MINDIA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Diversified", native_sector: "Diversified", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "KEI.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Capital Goods", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "NCC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Construction", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "BLUEDART.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Services", native_sector: "Services", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "GODREJIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Diversified", native_sector: "Diversified", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "ELGIEQUIP.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Industrials", native_sector: "Capital Goods", canonical_sector: "Industrials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Energy (8 — Oil, Gas & Consumable Fuels) ---
+  - { ticker: "RELIANCE.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "ONGC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "COALINDIA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "BPCL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "PETRONET.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "HINDPETRO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "CASTROLIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "CHENNPETRO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Energy", native_sector: "Oil, Gas & Consumable Fuels", canonical_sector: "Energy", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Materials (10 — Chemicals, Construction Materials, Forest Materials, Metals & Mining) ---
+  - { ticker: "ULTRACEMCO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Construction Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TATASTEEL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Metals & Mining", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "HINDALCO.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Metals & Mining", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "PIDILITIND.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Chemicals", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SRF.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Chemicals", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "DALBHARAT.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Construction Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "NMDC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Metals & Mining", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "JKPAPER.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Forest Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "WSTCSTPAPR.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Forest Materials", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "DEEPAKNTR.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Commodities", native_sector: "Chemicals", canonical_sector: "Materials", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Communication Services (7 — Telecommunication & Media, Entertainment & Publication) ---
+  - { ticker: "BHARTIARTL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Telecommunication", native_sector: "Telecommunication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "INDUSTOWER.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Telecommunication", native_sector: "Telecommunication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TATACOMM.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Telecommunication", native_sector: "Telecommunication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "SUNTV.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Media, Entertainment & Publication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "HFCL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Telecommunication", native_sector: "Telecommunication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "PVRINOX.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Media, Entertainment & Publication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "SAREGAMA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Media, Entertainment & Publication", canonical_sector: "Communication Services", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Utilities (7 — Power & Utilities) ---
+  - { ticker: "NTPC.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Power", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "POWERGRID.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Power", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TATAPOWER.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Power", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "TORNTPOWER.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Power", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "IGL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "MID" }
+  - { ticker: "MGL.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+  - { ticker: "WABAG.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Utilities", native_sector: "Utilities", canonical_sector: "Utilities", analysis_template: "CORPORATE_NON_FIN", seed_cap_tier: "SMALL" }
+
+  # --- IN: Real Estate (7 — Realty) ---
+  - { ticker: "DLF.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MEGA_LARGE", smoke: true }
+  - { ticker: "GODREJPROP.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MEGA_LARGE" }
+  - { ticker: "OBEROIRLTY.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "PHOENIXLTD.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "PRESTIGE.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "MID" }
+  - { ticker: "BRIGADE.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "SMALL" }
+  - { ticker: "SOBHA.NS", market: "IN", exchange: "NSE", currency: "INR", native_macro_sector: "Consumer Discretionary", native_sector: "Realty", canonical_sector: "Real Estate", analysis_template: "REAL_ESTATE_REIT", seed_cap_tier: "SMALL" }

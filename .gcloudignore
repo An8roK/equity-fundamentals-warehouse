@@ -1,0 +1,13 @@
+.venv/
+data/raw/
+data/local/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+tests/
+docs/
+.agent/
+.env
+.env.*
+*.log

@@ -1,0 +1,244 @@
+# Cross-border sector taxonomy crosswalk:
+# Maps all 11 US GICS Sectors and all 12 NSE Macro-Economic Sectors / 22 NSE Sectors
+# into 11 Canonical Cross-Border Sectors + default analysis_template.
+
+version: "1.0"
+
+canonical_sectors:
+  - canonical_sector: "Information Technology"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Financials"
+    default_template: "FINANCIAL_INSTITUTIONS"
+  - canonical_sector: "Health Care"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Consumer Staples"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Energy"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Communication Services"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Utilities"
+    default_template: "CORPORATE_NON_FIN"
+  - canonical_sector: "Real Estate"
+    default_template: "REAL_ESTATE_REIT"
+
+mappings:
+  # --- US GICS (11 Sectors) ---
+  - market: "US"
+    native_macro_sector: "Information Technology"
+    native_sector: "Information Technology"
+    canonical_sector: "Information Technology"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Financials"
+    native_sector: "Financials"
+    canonical_sector: "Financials"
+    default_template: "FINANCIAL_INSTITUTIONS"
+
+  - market: "US"
+    native_macro_sector: "Health Care"
+    native_sector: "Health Care"
+    canonical_sector: "Health Care"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Consumer Discretionary"
+    canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Consumer Staples"
+    native_sector: "Consumer Staples"
+    canonical_sector: "Consumer Staples"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Industrials"
+    native_sector: "Industrials"
+    canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Energy"
+    native_sector: "Energy"
+    canonical_sector: "Energy"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Materials"
+    native_sector: "Materials"
+    canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Communication Services"
+    native_sector: "Communication Services"
+    canonical_sector: "Communication Services"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Utilities"
+    native_sector: "Utilities"
+    canonical_sector: "Utilities"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "US"
+    native_macro_sector: "Real Estate"
+    native_sector: "Real Estate"
+    canonical_sector: "Real Estate"
+    default_template: "REAL_ESTATE_REIT"
+
+  # --- India NSE (12 Macro-Economic Sectors / 22 NSE Sectors) ---
+  # 1. Commodities (4 NSE Sectors) -> Materials
+  - market: "IN"
+    native_macro_sector: "Commodities"
+    native_sector: "Chemicals"
+    canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Commodities"
+    native_sector: "Construction Materials"
+    canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Commodities"
+    native_sector: "Forest Materials"
+    canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Commodities"
+    native_sector: "Metals & Mining"
+    canonical_sector: "Materials"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 2. Consumer Discretionary (6 NSE Sectors -> 4 Consumer Disc, 1 Comm Services, 1 Real Estate)
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Automobile and Auto Components"
+    canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Consumer Durables"
+    canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Consumer Services"
+    canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Textiles"
+    canonical_sector: "Consumer Discretionary"
+    default_template: "CORPORATE_NON_FIN"
+
+  # Elevated from NSE Consumer Discretionary to match GICS Communication Services
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Media, Entertainment & Publication"
+    canonical_sector: "Communication Services"
+    default_template: "CORPORATE_NON_FIN"
+
+  # Elevated from NSE Consumer Discretionary to match GICS Real Estate
+  - market: "IN"
+    native_macro_sector: "Consumer Discretionary"
+    native_sector: "Realty"
+    canonical_sector: "Real Estate"
+    default_template: "REAL_ESTATE_REIT"
+
+  # 3. Diversified (1 NSE Sector) -> Industrials
+  - market: "IN"
+    native_macro_sector: "Diversified"
+    native_sector: "Diversified"
+    canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 4. Energy (1 NSE Sector) -> Energy
+  - market: "IN"
+    native_macro_sector: "Energy"
+    native_sector: "Oil, Gas & Consumable Fuels"
+    canonical_sector: "Energy"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 5. Fast Moving Consumer Goods (1 NSE Sector) -> Consumer Staples
+  - market: "IN"
+    native_macro_sector: "Fast Moving Consumer Goods"
+    native_sector: "Fast Moving Consumer Goods"
+    canonical_sector: "Consumer Staples"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 6. Financial Services (1 NSE Sector) -> Financials
+  - market: "IN"
+    native_macro_sector: "Financial Services"
+    native_sector: "Financial Services"
+    canonical_sector: "Financials"
+    default_template: "FINANCIAL_INSTITUTIONS"
+
+  # 7. Healthcare (1 NSE Sector) -> Health Care
+  - market: "IN"
+    native_macro_sector: "Healthcare"
+    native_sector: "Healthcare"
+    canonical_sector: "Health Care"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 8. Industrials (2 NSE Sectors) -> Industrials
+  - market: "IN"
+    native_macro_sector: "Industrials"
+    native_sector: "Capital Goods"
+    canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Industrials"
+    native_sector: "Construction"
+    canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 9. Information Technology (1 NSE Sector) -> Information Technology
+  - market: "IN"
+    native_macro_sector: "Information Technology"
+    native_sector: "Information Technology"
+    canonical_sector: "Information Technology"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 10. Services (1 NSE Sector: Logistics, Aviation, Commercial Services) -> Industrials
+  - market: "IN"
+    native_macro_sector: "Services"
+    native_sector: "Services"
+    canonical_sector: "Industrials"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 11. Telecommunication (1 NSE Sector) -> Communication Services
+  - market: "IN"
+    native_macro_sector: "Telecommunication"
+    native_sector: "Telecommunication"
+    canonical_sector: "Communication Services"
+    default_template: "CORPORATE_NON_FIN"
+
+  # 12. Utilities (2 NSE Sectors) -> Utilities
+  - market: "IN"
+    native_macro_sector: "Utilities"
+    native_sector: "Power"
+    canonical_sector: "Utilities"
+    default_template: "CORPORATE_NON_FIN"
+
+  - market: "IN"
+    native_macro_sector: "Utilities"
+    native_sector: "Utilities"
+    canonical_sector: "Utilities"
+    default_template: "CORPORATE_NON_FIN"

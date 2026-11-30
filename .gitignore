@@ -15,6 +15,10 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
+# Local & raw data caches
+data/raw/
+data/local/
+
 # Node & build artifacts
 node_modules/
 dist/

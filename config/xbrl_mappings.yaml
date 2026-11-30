@@ -1,0 +1,399 @@
+# Versioned US-GAAP XBRL tag priority lists (by analysis_template) and
+# verified India yfinance .NS statement row mappings.
+# Incorporates all empirical findings from the 2026-11-30 cross-border probe:
+# - 2016-2026 ASC-606 & interest tag drift
+# - Separation of gross interest_expense vs signed interest_net_nonop (WSM, POWL)
+# - Minority-interest-gross total_equity_total for exact BS identity (PLD, .NS)
+# - REIT PaymentsToAcquireRealEstate & Bank pre-tax / operating interest tags
+
+version: "1.0"
+
+primitive_meta:
+  revenue: { period_kind: "flow", unit: "USD" }
+  cogs: { period_kind: "flow", unit: "USD" }
+  ebit: { period_kind: "flow", unit: "USD" }
+  da: { period_kind: "flow", unit: "USD" }
+  interest_expense: { period_kind: "flow", unit: "USD" }
+  interest_net_nonop: { period_kind: "flow", unit: "USD" }
+  pretax_income: { period_kind: "flow", unit: "USD" }
+  tax_expense: { period_kind: "flow", unit: "USD" }
+  net_income: { period_kind: "flow", unit: "USD" }
+  shares_diluted: { period_kind: "flow", unit: "shares" }
+  cash: { period_kind: "instant", unit: "USD" }
+  receivables: { period_kind: "instant", unit: "USD" }
+  inventory: { period_kind: "instant", unit: "USD" }
+  payables: { period_kind: "instant", unit: "USD" }
+  current_assets: { period_kind: "instant", unit: "USD" }
+  current_liabilities: { period_kind: "instant", unit: "USD" }
+  short_term_debt: { period_kind: "instant", unit: "USD" }
+  long_term_debt: { period_kind: "instant", unit: "USD" }
+  total_assets: { period_kind: "instant", unit: "USD" }
+  total_liabilities: { period_kind: "instant", unit: "USD" }
+  total_equity_parent: { period_kind: "instant", unit: "USD" }
+  total_equity_total: { period_kind: "instant", unit: "USD" }
+  cfo: { period_kind: "flow", unit: "USD" }
+  capex: { period_kind: "flow", unit: "USD" }
+
+xbrl_templates:
+  CORPORATE_NON_FIN:
+    revenue:
+      - "RevenueFromContractWithCustomerExcludingAssessedTax"
+      - "RevenueFromContractWithCustomerIncludingAssessedTax"
+      - "Revenues"
+      - "SalesRevenueNet"
+      - "SalesRevenueGoodsNet"
+      - "SalesRevenueServicesNet"
+      - "TotalRevenuesAndOtherIncome"
+    cogs:
+      - "CostOfGoodsAndServicesSold"
+      - "CostOfRevenue"
+      - "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization"
+      - "CostOfGoodsSold"
+      - "CostOfServices"
+      - "CrudeOilAndProductPurchases"
+      - "CostOfGoodsAndServicesSoldDepreciation"
+    ebit:
+      - "OperatingIncomeLoss"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+    da:
+      - "DepreciationDepletionAndAmortization"
+      - "DepreciationAndAmortization"
+      - "DepreciationAmortizationAndAccretionNet"
+      - "Depreciation"
+      - "DepreciationNonproduction"
+      - "AmortizationOfIntangibleAssets"
+    # Strictly gross interest expense tags so net-cash firms (WSM, POWL) never invert Kd/coverage
+    interest_expense:
+      - "InterestExpense"
+      - "InterestExpenseDebt"
+      - "InterestExpenseNonoperating"
+      - "InterestAndDebtExpense"
+      - "InterestPaidNet"
+    interest_net_nonop:
+      - "InterestIncomeExpenseNonoperatingNet"
+      - "InterestIncomeExpenseNet"
+    pretax_income:
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesDomestic"
+    tax_expense:
+      - "IncomeTaxExpenseBenefit"
+      - "CurrentIncomeTaxExpenseBenefit"
+    net_income:
+      - "NetIncomeLoss"
+      - "ProfitLoss"
+      - "NetIncomeLossAvailableToCommonStockholdersBasic"
+    shares_diluted:
+      - "WeightedAverageNumberOfDilutedSharesOutstanding"
+      - "WeightedAverageNumberOfSharesOutstandingBasic"
+    cash:
+      - "CashAndCashEquivalentsAtCarryingValue"
+      - "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+      - "CashCashEquivalentsAndShortTermInvestments"
+      - "Cash"
+    receivables:
+      - "AccountsReceivableNetCurrent"
+      - "ReceivablesNetCurrent"
+      - "AccountsReceivableNet"
+      - "AccountsNotesAndLoansReceivableNetCurrent"
+      - "NotesAndLoansReceivableNetCurrent"
+      - "AccountsAndOtherReceivablesNetCurrent"
+      - "AccountsAndNotesReceivableNet"
+    inventory:
+      - "InventoryNet"
+      - "InventoryCrudeOilProductsAndMerchandise"
+      - "InventoryFinishedGoodsNetOfReserves"
+      - "Inventories"
+    payables:
+      - "AccountsPayableCurrent"
+      - "AccountsPayableTradeCurrent"
+      - "AccountsPayableAndAccruedLiabilitiesCurrent"
+      - "AccountsPayableCurrentAndNoncurrent"
+      - "AccountsPayableAndOtherAccruedLiabilities"
+    current_assets:
+      - "AssetsCurrent"
+    current_liabilities:
+      - "LiabilitiesCurrent"
+    short_term_debt:
+      - "LongTermDebtCurrent"
+      - "DebtCurrent"
+      - "ShortTermBorrowings"
+      - "LongTermDebtAndCapitalLeaseObligationsCurrent"
+      - "CommercialPaper"
+    long_term_debt:
+      - "LongTermDebtNoncurrent"
+      - "LongTermDebtAndCapitalLeaseObligations"
+      - "LongTermDebt"
+      - "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"
+    total_assets:
+      - "Assets"
+    total_liabilities:
+      - "Liabilities"
+    total_equity_parent:
+      - "StockholdersEquity"
+    # Gross of noncontrolling interest so A = L + E_total passes at <= 1%
+    total_equity_total:
+      - "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+      - "StockholdersEquity"
+    cfo:
+      - "NetCashProvidedByUsedInOperatingActivities"
+      - "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+    capex:
+      - "PaymentsToAcquirePropertyPlantAndEquipment"
+      - "PaymentsToAcquireProductiveAssets"
+      - "CapitalExpendituresIncurredButNotYetPaid"
+
+  FINANCIAL_INSTITUTIONS:
+    revenue:
+      - "Revenues"
+      - "RevenuesNetOfInterestExpense"
+      - "RevenueFromContractWithCustomerExcludingAssessedTax"
+      - "InterestAndDividendIncomeOperating"
+      - "TotalRevenuesAndOtherIncome"
+    # Banks do not report corporate COGS, inventory, current A/L, or operating CapEx
+    cogs: []
+    ebit:
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+      - "OperatingIncomeLoss"
+    da:
+      - "DepreciationAmortizationAndAccretionNet"
+      - "DepreciationAndAmortization"
+      - "DepreciationDepletionAndAmortization"
+      - "Depreciation"
+    interest_expense:
+      - "InterestExpenseOperating"
+      - "InterestExpense"
+      - "InterestExpenseDebt"
+    interest_net_nonop:
+      - "InterestIncomeExpenseNet"
+      - "InterestIncomeExpenseNonoperatingNet"
+    pretax_income:
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+    tax_expense:
+      - "IncomeTaxExpenseBenefit"
+      - "CurrentIncomeTaxExpenseBenefit"
+    net_income:
+      - "NetIncomeLoss"
+      - "ProfitLoss"
+      - "NetIncomeLossAvailableToCommonStockholdersBasic"
+    shares_diluted:
+      - "WeightedAverageNumberOfDilutedSharesOutstanding"
+      - "WeightedAverageNumberOfSharesOutstandingBasic"
+    cash:
+      - "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+      - "CashAndDueFromBanks"
+      - "CashAndCashEquivalentsAtCarryingValue"
+    receivables:
+      - "FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss"
+      - "LoansAndLeasesReceivableNetReportedAmount"
+      - "AccountsReceivableNet"
+    inventory: []
+    payables:
+      - "AccountsPayableAndOtherAccruedLiabilities"
+      - "AccountsPayableAndAccruedLiabilitiesCurrentAndNoncurrent"
+    current_assets: []
+    current_liabilities: []
+    short_term_debt:
+      - "ShortTermBorrowings"
+      - "DebtCurrent"
+      - "LongTermDebtCurrent"
+    long_term_debt:
+      - "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"
+      - "LongTermDebt"
+      - "LongTermDebtNoncurrent"
+      - "LongTermDebtAndCapitalLeaseObligations"
+    total_assets:
+      - "Assets"
+    total_liabilities:
+      - "Liabilities"
+    total_equity_parent:
+      - "StockholdersEquity"
+    total_equity_total:
+      - "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+      - "StockholdersEquity"
+    cfo:
+      - "NetCashProvidedByUsedInOperatingActivities"
+      - "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+    capex: []
+
+  REAL_ESTATE_REIT:
+    revenue:
+      - "Revenues"
+      - "RealEstateRevenueNet"
+      - "OperatingLeaseLeaseIncome"
+      - "LeaseIncome"
+      - "RevenueFromContractWithCustomerExcludingAssessedTax"
+      - "RevenueFromContractWithCustomerIncludingAssessedTax"
+    cogs:
+      - "DirectCostsOfLeasedAndRentedPropertyOrEquipment"
+      - "CostOfPropertyRepairsAndMaintenance"
+      - "CostOfRevenue"
+      - "CostOfGoodsAndServicesSold"
+    ebit:
+      - "OperatingIncomeLoss"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+    da:
+      - "RealEstateDepreciationAndAmortization"
+      - "DepreciationAndAmortization"
+      - "DepreciationDepletionAndAmortization"
+      - "Depreciation"
+    interest_expense:
+      - "InterestExpense"
+      - "InterestExpenseDebt"
+      - "InterestAndDebtExpense"
+      - "InterestExpenseNonoperating"
+    interest_net_nonop:
+      - "InterestIncomeExpenseNonoperatingNet"
+      - "InterestIncomeExpenseNet"
+    pretax_income:
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+      - "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"
+    tax_expense:
+      - "IncomeTaxExpenseBenefit"
+      - "CurrentIncomeTaxExpenseBenefit"
+    net_income:
+      - "NetIncomeLoss"
+      - "ProfitLoss"
+      - "NetIncomeLossAvailableToCommonStockholdersBasic"
+    shares_diluted:
+      - "WeightedAverageNumberOfDilutedSharesOutstanding"
+      - "WeightedAverageNumberOfSharesOutstandingBasic"
+    cash:
+      - "CashAndCashEquivalentsAtCarryingValue"
+      - "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"
+    receivables:
+      - "AccountsReceivableNet"
+      - "AccountsReceivableNetCurrent"
+      - "ReceivablesNetCurrent"
+    inventory: []
+    payables:
+      - "AccountsPayableAndAccruedLiabilitiesCurrentAndNoncurrent"
+      - "AccountsPayableAndOtherAccruedLiabilities"
+      - "AccountsPayableCurrent"
+    current_assets: []
+    current_liabilities: []
+    short_term_debt:
+      - "LongTermDebtCurrent"
+      - "DebtCurrent"
+      - "ShortTermBorrowings"
+    long_term_debt:
+      - "LongTermDebt"
+      - "LongTermDebtNoncurrent"
+      - "LongTermDebtAndCapitalLeaseObligations"
+      - "NotesAndLoansPayable"
+    total_assets:
+      - "Assets"
+    total_liabilities:
+      - "Liabilities"
+    total_equity_parent:
+      - "StockholdersEquity"
+    total_equity_total:
+      - "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+      - "StockholdersEquity"
+    cfo:
+      - "NetCashProvidedByUsedInOperatingActivities"
+      - "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+    # REITs primarily report property acquisitions rather than industrial PP&E
+    capex:
+      - "PaymentsToAcquireRealEstate"
+      - "PaymentsToAcquireAndDevelopRealEstate"
+      - "PaymentsToAcquirePropertyPlantAndEquipment"
+      - "PaymentsToAcquireProductiveAssets"
+
+# Verified yfinance statement row mappings (used for India .NS and US <3FY fallback)
+yfinance_row_mappings:
+  revenue:
+    statement: "income"
+    rows: ["Total Revenue", "Operating Revenue"]
+  cogs:
+    statement: "income"
+    rows: ["Cost Of Revenue", "Reconciled Cost Of Revenue"]
+  ebit:
+    statement: "income"
+    rows: ["EBIT", "Operating Income", "Pretax Income"]
+  da:
+    statement: "cashflow"
+    rows:
+      - "Depreciation And Amortization"
+      - "Depreciation Amortization Depletion"
+      - "Depreciation"
+    fallback_statement: "income"
+    fallback_rows:
+      - "Reconciled Depreciation"
+      - "Depreciation And Amortization In Income Statement"
+      - "Depreciation Amortization Depletion Income Statement"
+  interest_expense:
+    statement: "income"
+    rows: ["Interest Expense", "Interest Expense Non Operating"]
+  interest_net_nonop:
+    statement: "income"
+    rows: ["Net Non Operating Interest Income Expense", "Net Interest Income"]
+  pretax_income:
+    statement: "income"
+    rows: ["Pretax Income"]
+  tax_expense:
+    statement: "income"
+    rows: ["Tax Provision"]
+  net_income:
+    statement: "income"
+    rows:
+      - "Net Income"
+      - "Net Income Common Stockholders"
+      - "Net Income Continuous Operations"
+  shares_diluted:
+    statement: "income"
+    rows: ["Diluted Average Shares", "Basic Average Shares"]
+  cash:
+    statement: "balance"
+    rows:
+      - "Cash And Cash Equivalents"
+      - "Cash Cash Equivalents And Short Term Investments"
+      - "Cash Financial"
+  receivables:
+    statement: "balance"
+    rows: ["Accounts Receivable", "Receivables"]
+  inventory:
+    statement: "balance"
+    rows: ["Inventory"]
+  payables:
+    statement: "balance"
+    rows: ["Accounts Payable", "Payables", "Payables And Accrued Expenses"]
+  current_assets:
+    statement: "balance"
+    rows: ["Current Assets"]
+  current_liabilities:
+    statement: "balance"
+    rows: ["Current Liabilities"]
+  short_term_debt:
+    statement: "balance"
+    rows:
+      - "Current Debt And Capital Lease Obligation"
+      - "Current Debt"
+      - "Current Notes Payable"
+  long_term_debt:
+    statement: "balance"
+    rows:
+      - "Long Term Debt And Capital Lease Obligation"
+      - "Long Term Debt"
+  total_assets:
+    statement: "balance"
+    rows: ["Total Assets"]
+  total_liabilities:
+    statement: "balance"
+    rows: ["Total Liabilities Net Minority Interest"]
+  total_equity_parent:
+    statement: "balance"
+    rows: ["Stockholders Equity", "Common Stock Equity"]
+  total_equity_total:
+    statement: "balance"
+    rows: ["Total Equity Gross Minority Interest", "Stockholders Equity"]
+  cfo:
+    statement: "cashflow"
+    rows: ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]
+  capex:
+    statement: "cashflow"
+    rows: ["Capital Expenditure", "Purchase Of PPE"]
+    abs_outflow: true
