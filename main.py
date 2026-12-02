@@ -806,11 +806,26 @@ def render_tab_health(snapshot: dict[str, pd.DataFrame], health: dict) -> None:
         )
 
 
+POWERBI_DASHBOARD_URL = (
+    "https://app.powerbi.com/view?r="
+    "eyJrIjoiMjdjNTZkYTUtNTFlOC00MmQ0LWIyZjctOGVkZTMyNzY2MmQ4IiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9"
+)
+
+
 # ---------------------------------------------------------------------------
 # App Entrypoint
 # ---------------------------------------------------------------------------
 def main() -> None:
-    st.title("Cross-Border Equity Fundamentals Warehouse & Research Workbench")
+    header_left, header_right = st.columns([4, 1], vertical_alignment="center")
+    with header_left:
+        st.title("Cross-Border Equity Fundamentals Warehouse & Research Workbench")
+    with header_right:
+        st.link_button(
+            "Open Power BI Dashboard ↗",
+            POWERBI_DASHBOARD_URL,
+            type="primary",
+            use_container_width=True,
+        )
     st.caption(
         "US (SEC EDGAR XBRL) & India NSE (`.NS`) | Two-Layer Google BigQuery Architecture (`an8rok-labs`) | "
         "Template-Gated Valuation, Two-Way FCFF & Empirical Blume Beta"

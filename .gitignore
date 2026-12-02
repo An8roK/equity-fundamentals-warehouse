@@ -19,6 +19,14 @@ venv/
 data/raw/
 data/local/
 
+# BI binaries & temporary browser/screenshot artifacts
+*.pbix
+*.pbit
+.playwright/
+playwright-report/
+test-results/
+*.tmp
+
 # Node & build artifacts
 node_modules/
 dist/

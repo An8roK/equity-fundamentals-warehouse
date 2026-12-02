@@ -1,8 +1,13 @@
 # Cross-Border Equity Fundamentals Warehouse & Research Workbench
 
-**Live Workbench:** **[https://equity-fundamentals-warehouse-371024701820.us-west1.run.app/](https://equity-fundamentals-warehouse-371024701820.us-west1.run.app/)**
+A sustainable, `$0/mo` cloud-native fundamental data warehouse and interactive valuation workbench covering **192 US and Indian equities** across all 11 global sectors and three market-cap tiers. It decouples an immutable, auto-updating Layer 1 BigQuery base of atomic accounting primitives from version-controlled Layer 2 SQL semantic marts—powering both a live Streamlit research workbench and an automated Power BI executive dashboard.
 
-A sustainable, `$0/mo` cloud-native fundamental data warehouse and interactive valuation workbench covering **192 US and Indian equities** across all 11 global sectors and three market-cap tiers. It decouples an immutable, auto-updating Layer 1 BigQuery base of atomic accounting primitives from version-controlled Layer 2 SQL semantic marts—powering both a live Streamlit research workbench and zero-remodeling Power BI Desktop analytics.
+### Live Applications
+
+| Application | Purpose | Live Link |
+|---|---|---|
+| **Power BI Executive Dashboard** | 3-page cross-border valuation matrix, earnings quality / DuPont drill-through & pipeline DQ audit | **[Open Power BI Dashboard ↗](https://app.powerbi.com/view?r=eyJrIjoiMjdjNTZkYTUtNTFlOC00MmQ0LWIyZjctOGVkZTMyNzY2MmQ4IiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9)** |
+| **Streamlit DCF Workbench** | 4-tab interactive screener, two-way FCFF waterfall, peer comparison & Reverse-DCF sensitivity lab | **[Open Streamlit DCF Workbench ↗](https://equity-fundamentals-warehouse-371024701820.us-west1.run.app/)** |
 
 ---
 
@@ -78,15 +83,36 @@ Every security is assigned an explicit `analysis_template` enforced in Layer 2 S
 
 ---
 
-## 4. Power BI Desktop Star-Schema Connection
+## 4. Power BI Analytics Layer & Star-Schema Integration
 
-Layer 2 materializes every `v_*` view into standard BigQuery tables (`CREATE OR REPLACE TABLE equity_marts.mart_*`) rather than BigQuery Materialized Views, which Power BI Desktop's BigQuery Navigator does not support. Connect via **Power BI Desktop → Get Data → Google BigQuery (`an8rok-labs`)** with zero Power Query remodeling:
+Layer 2 materializes every `v_*` view into standard BigQuery tables (`CREATE OR REPLACE TABLE equity_marts.mart_*`) rather than BigQuery Materialized Views, which Power BI Desktop's BigQuery Navigator does not support.
+
+- **Semantic Model:** BigQuery star schema centered on `equity_core.dim_security` with active single-direction `1:*` joins on `security_id` to `mart_cross_border_valuation`, `mart_quality_dupont`, `mart_fcff_reconciliation`, and `mart_ttm_financials` (plus `dim_sector_map` on `canonical_sector`), alongside standalone operational telemetry tables (`equity_raw.etl_run_log`, `equity_raw.dq_audit_results`).
+- **Automation:** Weekly scheduled refresh in Power BI Service over native Google BigQuery cloud OAuth2, timed right after the automated Cloud Scheduler → Cloud Run Job ETL refresh so BI metrics and DQ telemetry stay continuously in sync with zero manual exports.
 
 | Role | BigQuery Table | Join Key(s) | Cardinality |
 |---|---|---|---|
 | **Dimension** | `equity_core.dim_security` | `security_id` (PK), `canonical_sector` (FK) | `1 → *` to all `mart_*` |
 | **Dimension** | `equity_core.dim_sector_map` | `canonical_sector` | `1 → *` sector slicer bridge |
 | **Fact Marts** | `equity_marts.mart_ttm_financials`, `mart_fcff_reconciliation`, `mart_quality_dupont`, `mart_cross_border_valuation` | `security_id` (FK) | `* → 1` `dim_security` |
+| **Pipeline Telemetry** | `equity_raw.etl_run_log`, `equity_raw.dq_audit_results` | Standalone operational audit tables | Unjoined (Page 3 telemetry) |
+
+### 3-Page Executive Report Breakdown
+
+#### Page 1 — Valuation Matrix
+Cross-border valuation and value-creation matrix spanning all 192 US and Indian equities with slicers for market, `analysis_template`, sector, exchange, and cap tier. Pairs an `EV/EBITDA` vs. `ROIC − WACC` bubble scatter and sector median bar comparison with a formatted screener grid and a direct top-right link to the live Streamlit DCF Workbench.
+
+![Power BI Page 1 — Valuation Matrix](docs/images/powerbi_page1_valuation_matrix.png)
+
+#### Page 2 — Quality & Cash Flow
+Earnings quality and cash-conversion monitor featuring right-click company drill-through, a Piotroski F-Score vs. Sloan Accruals scatter, and median two-way FCFF reconciliation gap % by sector across US and India. Anchored by a full 5-Factor DuPont and CFO vs. EBIT FCFF tearsheet table for rapid forensic accounting checks.
+
+![Power BI Page 2 — Quality & Cash Flow](docs/images/powerbi_page2_quality_cashflow.png)
+
+#### Page 3 — Pipeline & DQ Audit
+Operational observability dashboard displaying latest ETL status, overall DQ pass rate, runtime duration, and TTM calculation coverage (`QUARTERLY_SUM` vs. `FY_FALLBACK`) split by market. Tracks categorical ETL run history (rows merged vs. duration) alongside granular latest data-quality check results and recent batch execution logs.
+
+![Power BI Page 3 — Pipeline & DQ Audit](docs/images/powerbi_page3_pipeline_audit.png)
 
 ---
 
@@ -119,7 +145,8 @@ equity-fundamentals-warehouse/
 │   ├── universe.yaml            # 192 stratified US & India .NS equities + cik_aliases
 │   └── xbrl_mappings.yaml       # Versioned us-gaap priority lists & yfinance .NS row maps
 ├── docs/
-│   └── ARCHITECTURE.md          # Authoritative two-layer design & accounting specification
+│   ├── ARCHITECTURE.md          # Authoritative two-layer design & accounting specification
+│   └── images/                  # Live Power BI 3-page dashboard screenshots (1440x810)
 ├── sql/
 │   ├── ddl/01_create_schemas_and_tables.sql
 │   └── marts/                   # 01_v_ttm_financials .. 04_v_cross_border_valuation (+ mart_*)
