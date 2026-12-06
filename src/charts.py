@@ -585,3 +585,88 @@ def build_ttm_coverage_chart(mart_ttm_df: pd.DataFrame) -> go.Figure:
     )
     fig.update_traces(textposition="inside")
     return _apply_clean_layout(fig, "TTM Method Coverage by Market (QUARTERLY_SUM vs. FY_FALLBACK)", height=330)
+
+
+# ---------------------------------------------------------------------------
+# Tab 5: Global Macro ETFs — Risk vs. Return Scatter
+# ---------------------------------------------------------------------------
+ETF_ASSET_CLASS_COLORS = {
+    "Equity": "#2563EB",
+    "Fixed Income": "#16A34A",
+    "Real Assets": "#D97706",
+}
+
+
+def build_etf_risk_return_chart(df: pd.DataFrame) -> go.Figure:
+    """Build 1Y Risk (vol_252d) vs. Return (return_1y) scatter colored by asset_class."""
+    title = "Global Macro ETFs: 1Y Risk vs. Return (Annualized Volatility vs. 1Y Total Return)"
+    if df.empty:
+        fig = go.Figure()
+        fig.add_annotation(
+            text="No ETFs match the selected filters.",
+            showarrow=False,
+            font=dict(size=14, color=PALETTE["neutral"]),
+        )
+        return _apply_clean_layout(fig, title, height=450)
+
+    plot_df = df.dropna(subset=["vol_252d", "return_1y"]).copy()
+    if plot_df.empty:
+        fig = go.Figure()
+        fig.add_annotation(
+            text="No ETFs with valid volatility and 1Y return data.",
+            showarrow=False,
+            font=dict(size=14, color=PALETTE["neutral"]),
+        )
+        return _apply_clean_layout(fig, title, height=450)
+
+    plot_df["_vol_pct"] = plot_df["vol_252d"].astype(float) * 100.0
+    plot_df["_ret_1y_pct"] = plot_df["return_1y"].astype(float) * 100.0
+    plot_df["_er_bps"] = plot_df["expense_ratio"].astype(float) * 10000.0
+    plot_df["_aum_b"] = plot_df["aum_usd"].astype(float) / 1e9
+    plot_df["_size"] = np.clip(
+        np.log10(np.maximum(plot_df["aum_usd"].fillna(5e9).astype(float), 1e8)) - 7.5,
+        0.8,
+        4.5,
+    )
+
+    fig = px.scatter(
+        plot_df,
+        x="_vol_pct",
+        y="_ret_1y_pct",
+        size="_size",
+        color="asset_class",
+        color_discrete_map=ETF_ASSET_CLASS_COLORS,
+        text="ticker",
+        hover_name="ticker",
+        hover_data={
+            "name": True,
+            "sub_class": True,
+            "region_code": True,
+            "_vol_pct": ":.2f",
+            "_ret_1y_pct": ":.2f",
+            "sharpe_1y": ":.2f",
+            "beta_blume": ":.2f",
+            "rate_beta_10y": ":.2f",
+            "_er_bps": ":.1f",
+            "_aum_b": ":.1f",
+            "_size": False,
+        },
+        labels={
+            "_vol_pct": "1Y Annualized Volatility (%)",
+            "_ret_1y_pct": "1Y Total Return (%)",
+            "asset_class": "Asset Class",
+            "sharpe_1y": "Sharpe (1Y)",
+            "beta_blume": "Blume Beta",
+            "rate_beta_10y": "10Y Rate Beta",
+            "_er_bps": "Expense Ratio (bps)",
+            "_aum_b": "AUM ($B)",
+        },
+        size_max=22,
+    )
+    fig.update_traces(
+        textposition="top center",
+        textfont=dict(size=10),
+        marker=dict(opacity=0.85, line=dict(width=0.9, color="#FFFFFF")),
+    )
+    fig.add_hline(y=0.0, line_dash="dash", line_color="#64748B", line_width=1)
+    return _apply_clean_layout(fig, title, height=460)

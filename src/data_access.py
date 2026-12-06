@@ -336,3 +336,14 @@ def load_warehouse_health() -> dict[str, Any]:
         "dq_exceptions": _read_table_or_snapshot("health_dq_exceptions", dq_exceptions_sql),
         "freshness": _read_table_or_snapshot("health_freshness", freshness_sql),
     }
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_etf_universe() -> pd.DataFrame:
+    """Load the read-only Gold Global Macro ETF comparison table (`signals_market.v1_etf_universe`)."""
+    sql = """
+    SELECT *
+    FROM `{project}.signals_market.v1_etf_universe`
+    ORDER BY asset_class, region_code, ticker
+    """
+    return _read_table_or_snapshot("v1_etf_universe", sql)

@@ -15,6 +15,7 @@ from src.charts import (
     build_company_trend_chart,
     build_dcf_sensitivity_heatmap,
     build_dupont_trend_chart,
+    build_etf_risk_return_chart,
     build_fcff_waterfall_chart,
     build_peer_comparison_chart,
     build_ttm_coverage_chart,
@@ -23,6 +24,7 @@ from src.charts import (
 from src.config import RuntimeSettings
 from src.data_access import (
     load_company_history,
+    load_etf_universe,
     load_peer_fy_histories,
     load_warehouse_health,
     load_warehouse_snapshot,
@@ -806,6 +808,116 @@ def render_tab_health(snapshot: dict[str, pd.DataFrame], health: dict) -> None:
         )
 
 
+# ---------------------------------------------------------------------------
+# Tab 5: Global Macro ETFs (Read-Only `signals_market.v1_etf_universe`)
+# ---------------------------------------------------------------------------
+def render_tab_global_etfs(etf_df: pd.DataFrame) -> None:
+    st.subheader("Global Macro ETFs — Cross-Asset Comparison")
+    st.caption(
+        "Read-only Gold lane (`an8rok-labs.signals_market.v1_etf_universe`) covering 28 liquid US-listed Core ETFs "
+        "across Equities (all 13 `signals_macro` regions), Fixed Income & Rates, and Real Assets."
+    )
+
+    if etf_df.empty:
+        st.info(
+            "No rows found in `signals_market.v1_etf_universe`. "
+            "Run `python -m src.etf_pipeline` to populate the Global Macro ETF lane."
+        )
+        return
+
+    f1, f2 = st.columns([1.2, 2.0])
+    avail_classes = sorted(etf_df["asset_class"].dropna().unique().tolist())
+    with f1:
+        sel_classes = st.multiselect(
+            "Asset Class",
+            options=avail_classes,
+            default=avail_classes,
+            key="t5_etf_asset_class",
+        )
+
+    filtered = etf_df[etf_df["asset_class"].isin(sel_classes)].copy() if sel_classes else etf_df.iloc[0:0].copy()
+    avail_regions = sorted(filtered["region_code"].dropna().unique().tolist())
+    with f2:
+        sel_regions = st.multiselect(
+            "Macro Region Code (`signals_macro` aligned)",
+            options=avail_regions,
+            default=[],
+            placeholder="All regions in selected asset classes",
+            key="t5_etf_region",
+        )
+    if sel_regions:
+        filtered = filtered[filtered["region_code"].isin(sel_regions)]
+
+    # Summary KPI strip
+    k1, k2, k3, k4 = st.columns(4)
+    as_of_val = str(filtered["as_of_date"].dropna().iloc[0]) if not filtered.empty and filtered["as_of_date"].notna().any() else "—"
+    med_ret1y = filtered["return_1y"].median() if not filtered.empty else np.nan
+    med_er = filtered["expense_ratio"].median() if not filtered.empty else np.nan
+    dq_ok = int(filtered["dq_passed"].sum()) if not filtered.empty and "dq_passed" in filtered.columns else 0
+
+    k1.metric("ETFs Displayed", f"{len(filtered)} / {len(etf_df)}", f"As-Of: {as_of_val}")
+    k2.metric("Median 1Y Return", _fmt_pct(med_ret1y), "Dividend-Adjusted")
+    k3.metric("Median Expense Ratio", f"{med_er * 10000:.1f} bps" if pd.notna(med_er) else "—", _fmt_pct(med_er))
+    k4.metric("DQ Passed", f"{dq_ok} / {len(filtered)}", "Valid adj_close, >=252d, ER")
+
+    # Risk vs. Return Scatter Plot
+    st.plotly_chart(build_etf_risk_return_chart(filtered), width="stretch")
+
+    # Sortable Comparison Table (numeric columns for accurate sorting)
+    st.markdown("#### Cross-Asset Comparison Table")
+    if filtered.empty:
+        st.info("No ETFs match the active filters.")
+        return
+
+    tbl = pd.DataFrame(
+        {
+            "Ticker": filtered["ticker"],
+            "Name": filtered["name"],
+            "Asset Class": filtered["asset_class"],
+            "Sub-Class": filtered["sub_class"],
+            "Region": filtered["region_code"],
+            "Blume Beta": filtered["beta_blume"],
+            "10Y Rate Beta": filtered["rate_beta_10y"],
+            "1Y Return (%)": filtered["return_1y"] * 100.0,
+            "3Y CAGR (%)": filtered["return_3y_cagr"] * 100.0,
+            "Vol 252d (%)": filtered["vol_252d"] * 100.0,
+            "Sharpe (1Y)": filtered["sharpe_1y"],
+            "Max DD 1Y (%)": filtered["max_drawdown_1y"] * 100.0,
+            "Max DD 3Y (%)": filtered["max_drawdown_3y"] * 100.0,
+            "Exp Ratio (%)": filtered["expense_ratio"] * 100.0,
+            "P/E": filtered["pe_ratio"],
+            "P/B": filtered["pb_ratio"],
+            "Yield (%)": filtered["dividend_yield"] * 100.0,
+            "AUM ($B)": filtered["aum_usd"] / 1e9,
+            "Top Sector": filtered["top_sector"],
+            "IG Bond (%)": filtered["ig_bond_pct"] * 100.0,
+        }
+    ).sort_values(["Asset Class", "1Y Return (%)"], ascending=[True, False], na_position="last")
+
+    st.dataframe(
+        tbl,
+        hide_index=True,
+        width="stretch",
+        height=480,
+        column_config={
+            "Blume Beta": st.column_config.NumberColumn(format="%.2f"),
+            "10Y Rate Beta": st.column_config.NumberColumn(format="%.2f"),
+            "1Y Return (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "3Y CAGR (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "Vol 252d (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "Sharpe (1Y)": st.column_config.NumberColumn(format="%.2f"),
+            "Max DD 1Y (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "Max DD 3Y (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "Exp Ratio (%)": st.column_config.NumberColumn(format="%.3f%%"),
+            "P/E": st.column_config.NumberColumn(format="%.2f"),
+            "P/B": st.column_config.NumberColumn(format="%.2f"),
+            "Yield (%)": st.column_config.NumberColumn(format="%.2f%%"),
+            "AUM ($B)": st.column_config.NumberColumn(format="$%.1fB"),
+            "IG Bond (%)": st.column_config.NumberColumn(format="%.1f%%"),
+        },
+    )
+
+
 POWERBI_DASHBOARD_URL = (
     "https://app.powerbi.com/view?r="
     "eyJrIjoiMjdjNTZkYTUtNTFlOC00MmQ0LWIyZjctOGVkZTMyNzY2MmQ4IiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9"
@@ -853,12 +965,13 @@ def main() -> None:
     g4.metric("US 10Y Risk-Free (DGS10)", _fmt_pct(rf_us.iloc[0] if not rf_us.empty else None), "ERP: 4.50%")
     g5.metric("India 10Y Risk-Free", _fmt_pct(rf_in.iloc[0] if not rf_in.empty else None), "ERP: 6.25%")
 
-    tab1, tab2, tab3, tab4 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "1. Cross-Border Screener & Sector Matrix",
             "2. Company Deep-Dive & FCFF Bridge",
             "3. Peer Comparison & Reverse-DCF Lab",
             "4. Warehouse Health, DQ & Power BI",
+            "5. Global Macro ETFs",
         ]
     )
 
@@ -871,6 +984,13 @@ def main() -> None:
     with tab4:
         health = load_warehouse_health()
         render_tab_health(snapshot, health)
+    with tab5:
+        try:
+            etf_df = load_etf_universe()
+        except Exception as exc:  # noqa: BLE001
+            st.warning(f"Unable to load `signals_market.v1_etf_universe`: {exc}")
+            etf_df = pd.DataFrame()
+        render_tab_global_etfs(etf_df)
 
 
 if __name__ == "__main__":

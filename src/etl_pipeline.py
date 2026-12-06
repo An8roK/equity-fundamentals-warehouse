@@ -28,6 +28,7 @@ from src.config import (
 )
 from src.dq import DQ_AUDIT_COLUMNS, run_financials_dq, run_freshness_dq
 from src.edgar import EdgarClient, extract_edgar_fundamentals
+from src.etf_pipeline import run_etf_pipeline
 from src.macro import compute_empirical_betas, fetch_macro_benchmarks
 from src.yahoo import fetch_daily_prices, fetch_india_fundamentals
 
@@ -158,6 +159,20 @@ def run_pipeline(smoke: bool = False, skip_fundamentals: bool = False) -> dict:
 
         # 7. Refresh Layer 2 Semantic Views & Materialize mart_* Tables
         bq.refresh_marts()
+
+        # 8. Non-blocking Global Macro ETF Gold lane refresh (signals_market)
+        try:
+            etf_res = run_etf_pipeline(dry_run=False, settings=settings)
+            logger.info(
+                "Refreshed signals_market ETFs: %d universe rows, %d price rows merged",
+                etf_res.get("universe_rows", 0),
+                etf_res.get("prices_merged_rows", 0),
+            )
+        except Exception as etf_exc:  # noqa: BLE001
+            logger.warning(
+                "Non-blocking signals_market ETF pipeline failed (single-stock ETL unaffected): %s",
+                etf_exc,
+            )
 
         status = "PARTIAL_SUCCESS" if failed_tickers else "SUCCESS"
     except Exception as exc:  # noqa: BLE001

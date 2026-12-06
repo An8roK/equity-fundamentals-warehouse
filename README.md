@@ -7,7 +7,7 @@ A sustainable, `$0/mo` cloud-native fundamental data warehouse and interactive v
 | Application | Purpose | Live Link |
 |---|---|---|
 | **Power BI Executive Dashboard** | 3-page cross-border valuation matrix, earnings quality / DuPont drill-through & pipeline DQ audit | **[Open Power BI Dashboard ↗](https://app.powerbi.com/view?r=eyJrIjoiMjdjNTZkYTUtNTFlOC00MmQ0LWIyZjctOGVkZTMyNzY2MmQ4IiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9)** |
-| **Streamlit DCF Workbench** | 4-tab interactive screener, two-way FCFF waterfall, peer comparison & Reverse-DCF sensitivity lab | **[Open Streamlit DCF Workbench ↗](https://equity-fundamentals-warehouse-371024701820.us-west1.run.app/)** |
+| **Streamlit DCF Workbench** | 5-tab interactive screener, two-way FCFF waterfall, peer comparison, Reverse-DCF sensitivity lab & Global Macro ETFs | **[Open Streamlit DCF Workbench ↗](https://equity-fundamentals-warehouse-371024701820.us-west1.run.app/)** |
 
 ---
 
@@ -65,7 +65,7 @@ flowchart LR
 
 ---
 
-## 3. Template-Gated Financial Methodology & 4-Tab Workbench
+## 3. Template-Gated Financial Methodology & 5-Tab Workbench
 
 Every security is assigned an explicit `analysis_template` enforced in Layer 2 SQL (`sql/marts/`) and the UI (`main.py`):
 
@@ -80,6 +80,7 @@ Every security is assigned an explicit `analysis_template` enforced in Layer 2 S
 2. **Company Deep-Dive & Two-Way FCFF Bridge:** Multi-year trajectory, side-by-side Two-Way FCFF waterfall & ΔNWC bridge, 5-Factor DuPont driver trends, 9-point Piotroski checklist, `ttm_method` & Blume Beta provenance, and Bank/REIT adaptive views.
 3. **Peer Comparison & Interactive Valuation / Reverse-DCF Lab:** Side-by-side comparison of up to 6 US/Indian peers (`USD-Normalized` or `Local Currency`) plus an interactive 2-Stage FCFF & Brentq Reverse-DCF solver (`Latest TTM FCFF` vs. `3-Year Normalized FCFF Margin`) with a 5×5 `WACC × Terminal Growth` sensitivity heatmap.
 4. **Warehouse Health, DQ Audit & Power BI Lineage:** Live BigQuery row counts, `etl_run_log` history, balance-sheet identity pass rates & quarantined exceptions, `ttm_method` coverage, `manual_backfill` status, and Power BI connection card.
+5. **Global Macro ETFs:** Read-only cross-asset comparison backed by `an8rok-labs.signals_market.v1_etf_universe`, with `asset_class` / `region_code` filters, a Risk vs. Return scatter plot (`vol_252d` vs. `return_1y`), and a sortable cross-asset table (Blume Beta, 10Y Rate Beta, 1Y/3Y returns, vol, Sharpe, drawdowns, expense ratio, P/E, P/B, yield, and IG bond share).
 
 ---
 
@@ -124,6 +125,14 @@ A thin, strictly read-only BigQuery Gold view (`location = US`, native zero-copy
 - **Template-Aware Within-Cohort Factor Scoring:** Orients Value (EBITDA/FCFF/Earnings/Book/FFO/CFO yields), Quality (`piotroski_pct`, template-matched `ROIC − WACC` / `ROE − Ke` / `ROA`, core profitability), and FCF Integrity (`-sloan_accruals_ratio`, `cfo_to_ebitda`, `-ABS(reconciliation_gap_pct)`) higher = better, z-scores and winsorizes within `(market, analysis_template)` to `[-3.0, +3.0]`, and dynamically reweights active pillars (**0.40 Quality + 0.35 Value + 0.25 FCF Integrity**) into `composite_alpha_z` and `composite_alpha_pct_rank`.
 - **Governance Fields:** Exposes uniform `as_of_date`, `factor_coverage_pct` (`[0, 1]`), `dq_passed`, `dq_ttm_error_count`, `dq_ttm_warning_count`, `contract_version = 'v1'`, and `view_evaluated_at`.
 
+### Isolated Global Macro ETF Market-Data Lane (`an8rok-labs.signals_market`)
+A standalone Gold dataset (`location = US`, completely isolated from `equity_*` and `signals_equity`) built by [src/etf_pipeline.py](src/etf_pipeline.py) from [config/etf_universe.yaml](config/etf_universe.yaml) and verified by [tests/test_etf_signals.py](tests/test_etf_signals.py):
+
+- **Curated 28-ETF Cross-Asset Universe:** 18 Broad & Regional Equity ETFs covering all 13 live `signals_macro.v1_cycle_phase_monthly` regions verbatim (`USA`, `GLOBAL_SYNC`, `G20`, `G4E`, `CAN`, `GBR`, `DEU`, `FRA`, `JPN`, `KOR`, `IND`, `CHN`, `BRA`) plus ex-US sleeves (`VXUS`, `VEA`, `VWO`), 7 Fixed Income & Rates ETFs (`SHV`, `SHY`, `IEF`, `TLT`, `TIP`, `LQD`, `HYG`), and 3 Real Assets / Hedges (`GLD`, `PDBC`, `VNQ`).
+- **`signals_market.v1_etf_prices_daily`:** 10Y daily OHLCV via `yfinance` (`auto_adjust=False`) preserving both `close` and dividend-adjusted `adj_close` + `daily_return`, clustered by `ticker, trade_date`, guarded against empty/partial Yahoo frames before BigQuery MERGE.
+- **`signals_market.v1_etf_universe`:** Quantitative comparison metrics (`beta_raw`, `beta_blume`, `beta_r_squared` vs. `^GSPC`; empirical 10Y duration proxy `rate_beta_10y` vs. weekly `DGS10` changes; `vol_252d`, `return_1m`, `return_3m`, `return_1y`, `return_3y_cagr`, `sharpe_1y` vs. `SHV`, `max_drawdown_1y`, `max_drawdown_3y`), fund fundamentals (`expense_ratio` decimal with YAML fallback, `aum_usd`, `dividend_yield`, `holdings_turnover`, `pe_ratio`, `pb_ratio`, `top_sector`, `top_sector_weight`, `equity_weight`, `bond_weight`, `ig_bond_pct`), `dq_passed`, `as_of_date`, and `contract_version = 'v1'`.
+- **Automatic Weekly Refresh:** Hooked as a non-blocking final step in `src/etl_pipeline.py` (also runnable standalone via `python -m src.etf_pipeline [--dry-run]`).
+
 ---
 
 ## 6. Local Setup, Verification & Repo Structure
@@ -137,14 +146,16 @@ pip install -r requirements.txt
 # 2. Run the offline 6-pillar invariant & formula verification suite (6/6)
 python tests/verify_pipeline.py
 
-# 3. Verify the live BigQuery Gold signal contract (requires GCP ADC)
+# 3. Verify the live BigQuery Gold signal contracts (requires GCP ADC)
 python tests/test_signal_contract.py
+python tests/test_etf_signals.py
 
 # 4. Run ETL against BigQuery (requires GCP Application Default Credentials & GCP_PROJECT_ID)
 python -m src.etl_pipeline --smoke     # Fast 12-company cross-border smoke refresh
-python -m src.etl_pipeline             # Full 192-company universe refresh
+python -m src.etl_pipeline             # Full 192-company universe + signals_market refresh
+python -m src.etf_pipeline [--dry-run] # Standalone Global Macro ETF lane refresh
 
-# 5. Launch the 4-Tab Research Workbench locally
+# 5. Launch the 5-Tab Research Workbench locally
 streamlit run main.py
 ```
 
@@ -154,6 +165,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full schema DDLs, probe fin
 ```text
 equity-fundamentals-warehouse/
 ├── config/
+│   ├── etf_universe.yaml        # 28 curated Global Macro ETFs aligned to 13 signals_macro regions
 │   ├── sector_map.yaml          # 11 US GICS <-> 12 NSE Macro / 22 NSE Sectors crosswalk
 │   ├── universe.yaml            # 192 stratified US & India .NS equities + cik_aliases
 │   └── xbrl_mappings.yaml       # Versioned us-gaap priority lists & yfinance .NS row maps
@@ -167,6 +179,7 @@ equity-fundamentals-warehouse/
 ├── src/
 │   ├── config.py                # YAML validation, runtime settings & dimension builders
 │   ├── edgar.py                 # SEC EDGAR client, CIK stitching & 6M/9M YTD de-cumulation
+│   ├── etf_pipeline.py          # Isolated Global Macro ETF pipeline (signals_market Gold lane)
 │   ├── yahoo.py                 # Batched daily OHLCV + chunked .NS statements (capex >= 0)
 │   ├── macro.py                 # USDINR=X, ^GSPC, ^NSEI, FRED 10Y yields & 2Y Blume Beta
 │   ├── backfill.py              # Priority-1 manual CSV/Parquet historical adapter for India
@@ -178,8 +191,9 @@ equity-fundamentals-warehouse/
 │   └── etl_pipeline.py          # Cloud Run Job / CLI orchestrator (--smoke, full, daily)
 ├── tests/
 │   ├── verify_pipeline.py       # 6-pillar automated invariant verification suite
-│   └── test_signal_contract.py  # Live Gold signal view & cross-dataset join verification
-├── main.py                      # 4-Tab Streamlit + Plotly Research Workbench
+│   ├── test_signal_contract.py  # Live Gold signal view & cross-dataset join verification
+│   └── test_etf_signals.py      # Live signals_market & 13-region signals_macro join verification
+├── main.py                      # 5-Tab Streamlit + Plotly Research Workbench
 ├── Dockerfile                   # Dual-use lean python:3.14-slim Cloud Run container
 └── requirements.txt             # Lean production dependency manifest
 ```
