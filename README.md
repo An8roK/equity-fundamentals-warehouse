@@ -116,7 +116,17 @@ Operational observability dashboard displaying latest ETL status, overall DQ pas
 
 ---
 
-## 5. Local Setup, Verification & Repo Structure
+## 5. Gold Signal Contract (`an8rok-labs.signals_equity.v1_fundamental_factors`)
+
+A thin, strictly read-only BigQuery Gold view (`location = US`, native zero-copy joins with `an8rok-labs.signals_macro.v1_cycle_phase_monthly`) defined in [sql/signals/v1_fundamental_factors.sql](sql/signals/v1_fundamental_factors.sql) and verified by [tests/test_signal_contract.py](tests/test_signal_contract.py) for downstream portfolio optimization (`portfolio-optimizer`):
+
+- **Zero ETL Overhead:** Reads `equity_marts.mart_*`, latest `r_squared` from `equity_core.fact_market_beta`, and TTM-scoped checks (`>= ttm_period_end_date - 370d`, latest `run_id`) from `equity_raw.dq_audit_results` so signals stay automatically fresh every Monday after `equity-fundamentals-etl` runs.
+- **Template-Aware Within-Cohort Factor Scoring:** Orients Value (EBITDA/FCFF/Earnings/Book/FFO/CFO yields), Quality (`piotroski_pct`, template-matched `ROIC − WACC` / `ROE − Ke` / `ROA`, core profitability), and FCF Integrity (`-sloan_accruals_ratio`, `cfo_to_ebitda`, `-ABS(reconciliation_gap_pct)`) higher = better, z-scores and winsorizes within `(market, analysis_template)` to `[-3.0, +3.0]`, and dynamically reweights active pillars (**0.40 Quality + 0.35 Value + 0.25 FCF Integrity**) into `composite_alpha_z` and `composite_alpha_pct_rank`.
+- **Governance Fields:** Exposes uniform `as_of_date`, `factor_coverage_pct` (`[0, 1]`), `dq_passed`, `dq_ttm_error_count`, `dq_ttm_warning_count`, `contract_version = 'v1'`, and `view_evaluated_at`.
+
+---
+
+## 6. Local Setup, Verification & Repo Structure
 
 ```bash
 # 1. Create and activate virtual environment & install lean dependencies
@@ -127,11 +137,14 @@ pip install -r requirements.txt
 # 2. Run the offline 6-pillar invariant & formula verification suite (6/6)
 python tests/verify_pipeline.py
 
-# 3. Run ETL against BigQuery (requires GCP Application Default Credentials & GCP_PROJECT_ID)
+# 3. Verify the live BigQuery Gold signal contract (requires GCP ADC)
+python tests/test_signal_contract.py
+
+# 4. Run ETL against BigQuery (requires GCP Application Default Credentials & GCP_PROJECT_ID)
 python -m src.etl_pipeline --smoke     # Fast 12-company cross-border smoke refresh
 python -m src.etl_pipeline             # Full 192-company universe refresh
 
-# 4. Launch the 4-Tab Research Workbench locally
+# 5. Launch the 4-Tab Research Workbench locally
 streamlit run main.py
 ```
 
@@ -149,7 +162,8 @@ equity-fundamentals-warehouse/
 │   └── images/                  # Live Power BI 3-page dashboard screenshots (1440x810)
 ├── sql/
 │   ├── ddl/01_create_schemas_and_tables.sql
-│   └── marts/                   # 01_v_ttm_financials .. 04_v_cross_border_valuation (+ mart_*)
+│   ├── marts/                   # 01_v_ttm_financials .. 04_v_cross_border_valuation (+ mart_*)
+│   └── signals/                 # v1_fundamental_factors.sql (Gold signal view in signals_equity)
 ├── src/
 │   ├── config.py                # YAML validation, runtime settings & dimension builders
 │   ├── edgar.py                 # SEC EDGAR client, CIK stitching & 6M/9M YTD de-cumulation
@@ -163,7 +177,8 @@ equity-fundamentals-warehouse/
 │   ├── charts.py                # Modular Plotly chart factories
 │   └── etl_pipeline.py          # Cloud Run Job / CLI orchestrator (--smoke, full, daily)
 ├── tests/
-│   └── verify_pipeline.py       # 6-pillar automated invariant verification suite
+│   ├── verify_pipeline.py       # 6-pillar automated invariant verification suite
+│   └── test_signal_contract.py  # Live Gold signal view & cross-dataset join verification
 ├── main.py                      # 4-Tab Streamlit + Plotly Research Workbench
 ├── Dockerfile                   # Dual-use lean python:3.14-slim Cloud Run container
 └── requirements.txt             # Lean production dependency manifest
